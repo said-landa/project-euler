@@ -1,4 +1,4 @@
-//version 1.35
+//version 1.37
 //Largest Palindrome Product
 
 //A palindromic number reads the same both ways. The largest palindrome made from the product of two 2-digit numbers is 9009 = 91 * 99.
@@ -15,6 +15,9 @@ int main(void) {
             palindrome = palindrome * 10  + digits % 10; //Multiplying by 10 makes room for one digit. digits % 10 takes the last digit, so the first pass turns 997 into 9977
         }
         int lowerBound = (int)ceil(palindrome / 999.0);
+        for (int factor = 990; factor >= lowerBound; factor -=11) {
+
+        }
     }
 
     return 0;

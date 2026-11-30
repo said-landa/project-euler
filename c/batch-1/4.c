@@ -1,4 +1,4 @@
-//version 1.37
+//version 2.0
 //Largest Palindrome Product
 
 //A palindromic number reads the same both ways. The largest palindrome made from the product of two 2-digit numbers is 9009 = 91 * 99.
@@ -16,7 +16,11 @@ int main(void) {
         }
         int lowerBound = (int)ceil(palindrome / 999.0);
         for (int factor = 990; factor >= lowerBound; factor -=11) {
-
+            if (palindrome % factor == 0) {
+                printf("%d = %d x %d\n", palindrome, factor, palindrome / factor);
+                return 0;
+            }
+            
         }
     }
 

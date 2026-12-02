@@ -304,6 +304,10 @@
       background: var(--forest);
       font: .875rem/1.65 var(--mono);
     }
+    .code-panel .syntax-keyword { color: #e4caff; }
+    .code-panel .syntax-builtin { color: #a9dbff; }
+    .code-panel .syntax-number { color: #ffda92; }
+    .code-panel .syntax-operator { color: #a9e4c2; }
 
     @media (max-width: 57rem) {
       .explorer { grid-template-columns: minmax(0, 1fr) minmax(15rem, 16.5rem); }
@@ -469,12 +473,12 @@
       </div>
       <details class="panel code-panel">
         <summary>See the Python loop</summary>
-        <pre><code>limit = <span id="code-limit">1000</span>
-total = 0
-for n in range(1, limit):
-    if n % 3 == 0 or n % 5 == 0:
-        total += n
-print(total)</code></pre>
+        <pre><code>limit <span class="syntax-operator">=</span> <span class="syntax-number" id="code-limit">1000</span>
+total <span class="syntax-operator">=</span> <span class="syntax-number">0</span>
+<span class="syntax-keyword">for</span> n <span class="syntax-keyword">in</span> <span class="syntax-builtin">range</span>(<span class="syntax-number">1</span>, limit):
+    <span class="syntax-keyword">if</span> n <span class="syntax-operator">%</span> <span class="syntax-number">3</span> <span class="syntax-operator">==</span> <span class="syntax-number">0</span> <span class="syntax-keyword">or</span> n <span class="syntax-operator">%</span> <span class="syntax-number">5</span> <span class="syntax-operator">==</span> <span class="syntax-number">0</span>:
+        total <span class="syntax-operator">+=</span> n
+<span class="syntax-builtin">print</span>(total)</code></pre>
       </details>
     </section>
     <noscript><p>Enable JavaScript to use the number grid and scan controls.</p></noscript>

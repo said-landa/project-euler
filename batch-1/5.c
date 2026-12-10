@@ -2,8 +2,11 @@
 #include <stdbool.h>
 #include <stddef.h>
 
-int isDivisible(long long num) {
-    for (int i = 20; i > 0; i--) {
+int divisors[] = {2, 3, 5, 7, 11, 13, 17, 19};
+size_t len = sizeof(divisors) / sizeof(divisors[0]);
+
+bool isDivisible(long long num, int i) {
+    for (int i = 20; i > 10; i--) {
         if (!(num % i == 0)) {
             return false;
         }
@@ -11,32 +14,29 @@ int isDivisible(long long num) {
     return true;
 }
 
-int squeeze(long long num) {
-    bool keep = true;
-    while (keep == true) {
-        if (isDivisible(num)) {
-            num /= 2;
-        } 
-        else {
-            num *= 2;
-            keep = false;
-        }
+long long squeeze(long long num, int i) {
+
+  
+
+    while (num % i == 0) {
+        num /= i;
     }
-    return num;
+
+
+    num *= i;
+
+   return num;
 }
 
 int main(void) {
+    int i = 0;
     long long nStart = 1;
 
     for (int i = 20; i > 0; i--) {
-        printf("%d\n", nStart);
-        if (isDivisible(nStart)) {
-            break;
-        }
         nStart = nStart * i;
     }
 
-    printf("%d\n", squeeze(nStart));
+    printf("%lld\n", squeeze(nStart, i));
 
     return 0;
 }

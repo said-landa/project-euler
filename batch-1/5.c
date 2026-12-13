@@ -1,12 +1,8 @@
 #include <stdio.h>
 #include <stdbool.h>
-#include <stddef.h>
 
-int divisors[] = {2, 3, 5, 7, 11, 13, 17, 19};
-size_t len = sizeof(divisors) / sizeof(divisors[0]);
-
-bool isDivisible(long long num, int i) {
-    for (int i = 20; i > 10; i--) {
+bool isDivisible(long long num) {
+    for (int i = 2; i < 20; i++) {
         if (!(num % i == 0)) {
             return false;
         }
@@ -14,29 +10,27 @@ bool isDivisible(long long num, int i) {
     return true;
 }
 
-long long squeeze(long long num, int i) {
-
-  
-
-    while (num % i == 0) {
-        num /= i;
+long long squeeze(long long num) {
+    while (isDivisible(num)) {
+        num /= 2;
     }
 
-
-    num *= i;
-
-   return num;
+   return num * 2;
 }
 
 int main(void) {
-    int i = 0;
-    long long nStart = 1;
+    long long prod = 1;
+    int list[] = {20,19,18,17,14,16,11,13}; //You want to include all numbers somehow. You will notice every number
+    //from 1 to 20 is included, and if not in directly in 'list', they are included as a composite number of numbers that evenly divide numbers in list.
+    //for example, 12 is not included in 'list', but 2, 4, 3 and 6 are included in 20 and 18, respectively; and 12 is just 2 * 6 or 3 * 4.
+    size_t len = sizeof(list) / sizeof(list[0]);
 
-    for (int i = 20; i > 0; i--) {
-        nStart = nStart * i;
+
+    for (int i = 0; i < len; i++) {
+        prod = prod * list[i];
     }
 
-    printf("%lld\n", squeeze(nStart, i));
+    printf("%lld\n", squeeze(prod));
 
     return 0;
 }

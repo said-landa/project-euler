@@ -2,18 +2,29 @@
 #include <stdbool.h>
 #include <stdlib.h>
 
-bool isPrime(long long num, int *primes) {
+bool isPrime(long long num, int *primes, size_t size) {
     
 }
 
 int main(void) {
-    int size = 1;
+    size_t size = 2;
     int *primes = malloc(size * size(int));
-    int foundPrimes = 0;
-    long long i = 0;
+    primes[0] = 2;
+    int foundPrimes = 1;
+    long long i = 3;
 
     while (foundPrimes < 10001) {
-        if (isPrime(i)) {
+        if (foundPrimes => size) {
+            size *= 2;
+            int *temp = realloc(size * size(int));
+            if (!(temp)) {
+                free(primes)
+                return 1;
+            }
+            primes = temp;
+        }
+
+        if (isPrime(i, primes, size)) {
             primes[foundPrimes] = i;
             foundPrimes++;
         }
